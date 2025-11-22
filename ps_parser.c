@@ -2,13 +2,27 @@
 #include "libft/libft.h"
 #include <limits.h>
 
-void    abort_mission(void)
+void	abort_mission(t_stack_node **stack_a, char **args_list, int is_split)
 {
-    write(2,"error\n",6);
-    exit(1);
+	int	i;
+
+	if (stack_a && *stack_a)
+		ps_lstclear(stack_a);
+	if (is_split && args_list)
+	{
+		i = 0;
+		while (args_list[i])
+		{
+			free(args_list[i]);
+			i++;
+		}
+		free(args_list);
+	}
+	write(2, "Error\n", 6);
+	exit(1);
 }
 
-static void validate_number_format(char *str)
+static int validate_number_format(char *str)
 {
     int i;
 
@@ -16,17 +30,18 @@ static void validate_number_format(char *str)
 
     if (str[i] == '-' || str[i] == '+')
         i++;
-    if (str[i] == '\0')
-        abort_mission();
+    if (!str[i])
+       return(0); 
     while (str[i] != '\0')
     {
-        if (str[i] < '0' || str[i] > '9')
-            abort_mission();
+        if (!ft_isdigit(str[i]))
+            return(0);
         i++;
     }
+    return(1);
 }
 
-static int  parse_safe_int(char *str)
+static long long  parse_safe_int(char *str)
 {
     long long result;
     int i;
@@ -46,42 +61,53 @@ static int  parse_safe_int(char *str)
      {
         result = result * 10 + (str[i] - '0');
         if (sign == 1 && result > INT_MAX)
-            abort_mission();
-        if (sign == -1 && result > (long long)INT_MIN * -1)
-            abort_mission();
+           return((long long)INT_MAX + 1);
+        if (sign == -1 && result > (long long)INT_MAX * + 1)
+            return((long long)INT_MAX + 1);
         i++;
      }
      return ((int)(result * sign)); 
 }
-static void detect_repeat(t_stack_node *stack, int new_num)
-{
-    t_stack_node *current;
-    
-    current = stack;
 
-    while (current != NULL)
-    {
-        if (current->value == new_num)
-            abort_mission();
-        current=current->next;
-    }
+static int detect_repeat(t_stack_node *stack, int new_num)
+{
+    if (!stack)
+		return (0);
+	while (stack)
+	{
+		if (stack->value == new_num)
+			return (1);
+		stack = stack->next;
+	}
+	return (0);
 }
-void    parse_and_populate(char **args_list, t_stack_node **stack_a)
-{
-    int     i;
-    int     num_int;
-    t_stack_node  *new_node;
 
-    i = 0;
-    while (args_list[i] != NULL)
-    {
-        validate_number_format(args_list[i]);
-        num_int = parse_safe_int(args_list[i]);
-        detect_repeat(*stack_a, num_int);
-        new_node = ps_lstnew(num_int);
-        if (new_node == NULL)
-            abort_mission();
-        ps_lstadd_back(stack_a, new_node);
-        i++;
-    }
+
+void	parse_and_populate(char **args_list, t_stack_node **stack_a, int is_split)
+{
+	int				i;
+	long long		num_ll;
+	t_stack_node	*new_node;
+
+	i = 0;
+	while (args_list[i])
+	{
+		if (!validate_number_format(args_list[i]))
+			abort_mission(stack_a, args_list, is_split);
+		
+		num_ll = parse_safe_int(args_list[i]);
+		
+		if (num_ll > INT_MAX || num_ll < INT_MIN)
+			abort_mission(stack_a, args_list, is_split);
+
+		if (detect_repeat(*stack_a, (int)num_ll))
+			abort_mission(stack_a, args_list, is_split);
+		
+		new_node = ps_lstnew((int)num_ll);
+		if (!new_node)
+			abort_mission(stack_a, args_list, is_split);
+		
+		ps_lstadd_back(stack_a, new_node);
+		i++;
+	}
 }

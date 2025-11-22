@@ -77,7 +77,7 @@ void    index_the_stack(t_stack_node **stack_a)
     size = ps_lstsize(*stack_a);
     array = copy_stack_to_array(*stack_a, size);
     if (array == NULL)
-        abort_mission();
+        abort_mission(stack_a,NULL,0);
     sort_array(array, size);
     update_stack_with_indices(*stack_a, array, size);
     free(array);

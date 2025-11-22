@@ -13,9 +13,9 @@ typedef struct s_stack_node
 	struct s_stack_node	*prev;
 }	t_stack_node;
 
-void	abort_mission(void);
+void	abort_mission(t_stack_node **stack_a, char **args_list, int is_split);
 
-void	parse_and_populate(char **args_list, t_stack_node **stack_a);
+void    parse_and_populate(char **args_list, t_stack_node **stack_a, int is_split);
 
 void	index_the_stack(t_stack_node **stack_a);
 
