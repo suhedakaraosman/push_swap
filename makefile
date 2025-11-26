@@ -14,6 +14,7 @@ SRCS = 	push_swap.c \
 		operations_rotate.c \
 		operations_rrotate.c \
 		ps_utils.c \
+		ps_main_utils.c\
 
 
 OBJS = $(SRCS:.c=.o)

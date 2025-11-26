@@ -33,6 +33,10 @@ void			parse_and_populate(char **args_list, t_stack_node **stack_a,
 
 void			index_the_stack(t_stack_node **stack_a);
 
+void	start_sorting(t_stack_node **stack_a, t_stack_node **stack_b);
+
+int	is_sorted(t_stack_node *stack);
+
 t_stack_node	*ps_lstnew(int value);
 t_stack_node	*ps_lstlast(t_stack_node *stack);
 void			ps_lstadd_back(t_stack_node **stack, t_stack_node *new_node);

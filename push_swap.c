@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: skaraosm <skaraosm@student.42kocaeli.co    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/11/23 20:32:23 by skaraosm          #+#    #+#             */
-/*   Updated: 2025/11/23 20:32:23 by skaraosm         ###   ########.fr       */
+/*   Created: 2025/11/24 14:39:45 by skaraosm          #+#    #+#             */
+/*   Updated: 2025/11/24 14:39:45 by skaraosm         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,37 +26,33 @@ static void	free_list(char **args_list)
 	free(args_list);
 }
 
-static int	is_sorted(t_stack_node *stack)
+static int	contains_only_spaces(char *str)
 {
-	if (stack == NULL || stack->next == NULL)
-		return (1);
-	while (stack->next != NULL)
+	int	i;
+
+	i = 0;
+	while (str[i])
 	{
-		if (stack->value > stack->next->value)
+		if (str[i] != ' ')
 			return (0);
-		stack = stack->next;
+		i++;
 	}
 	return (1);
 }
 
-static void	start_sorting(t_stack_node **stack_a, t_stack_node **stack_b)
+static void	check_args(int ac, char **av)
 {
-	int	size;
+	int	i;
 
-	size = ps_lstsize(*stack_a);
-	if (size <= 1 || is_sorted(*stack_a) == 1)
-		return ;
-	if (size == 2)
-		sa(stack_a);
-	else if (size == 3)
-		sort_three(stack_a);
-	else if (size <= 5)
-		sort_five(stack_a, stack_b);
-	else
+	i = 1;
+	while (i < ac)
 	{
-		index_the_stack(stack_a);
-		radix_sort(stack_a, stack_b);
+		if (contains_only_spaces(av[i]))
+			abort_mission(NULL, NULL, 0);
+		i++;
 	}
+	if (ac == 2 && !av[1][0])
+		abort_mission(NULL, NULL, 0);
 }
 
 static char	**setup_args(int ac, char **av, int *is_split_flag)
@@ -64,7 +60,6 @@ static char	**setup_args(int ac, char **av, int *is_split_flag)
 	char	*joined_str;
 	char	**args_list;
 
-	(void)ac;
 	if (ac < 2)
 		return (NULL);
 	joined_str = join_args(av);
@@ -86,12 +81,9 @@ int	main(int ac, char *av[])
 	stack_a = NULL;
 	stack_b = NULL;
 	is_split = 0;
-	if (ac < 2 || (ac == 2 && !av[1][0]))
-	{
-		if (ac == 2)
-			abort_mission(NULL, NULL, 0);
+	if (ac < 2)
 		return (0);
-	}
+	check_args(ac, av);
 	args_list = setup_args(ac, av, &is_split);
 	if (is_split && args_list && !args_list[0])
 		abort_mission(NULL, args_list, is_split);
