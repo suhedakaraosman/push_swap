@@ -6,11 +6,12 @@
 /*   By: skaraosm <skaraosm@student.42kocaeli.co    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/24 14:39:08 by skaraosm          #+#    #+#             */
-/*   Updated: 2025/11/24 14:39:59 by skaraosm         ###   ########.fr       */
+/*   Updated: 2025/12/07 15:08:10 by skaraosm         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+#include <unistd.h>
 
 int	is_sorted(t_stack_node *stack)
 {

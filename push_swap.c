@@ -66,6 +66,12 @@ static char	**setup_args(int ac, char **av, int *is_split_flag)
 	if (!joined_str)
 		return (NULL);
 	args_list = ft_split(joined_str, ' ');
+	if (args_list == NULL)
+	{
+		free(joined_str);
+		write(2, "Error\n", 6);
+		return (NULL);
+	}
 	free(joined_str);
 	*is_split_flag = 1;
 	return (args_list);
@@ -85,6 +91,8 @@ int	main(int ac, char *av[])
 		return (0);
 	check_args(ac, av);
 	args_list = setup_args(ac, av, &is_split);
+	if (args_list == NULL)
+		return (write_and_error());
 	if (is_split && args_list && !args_list[0])
 		abort_mission(NULL, args_list, is_split);
 	parse_and_populate(args_list, &stack_a, is_split);

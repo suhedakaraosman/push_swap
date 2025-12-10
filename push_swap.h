@@ -13,11 +13,6 @@
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 
-# include "libft/libft.h"
-# include <stdlib.h>
-# include <unistd.h>
-# include <limits.h>
-
 typedef struct s_stack_node
 {
 	int					value;
@@ -33,9 +28,9 @@ void			parse_and_populate(char **args_list, t_stack_node **stack_a,
 
 void			index_the_stack(t_stack_node **stack_a);
 
-void	start_sorting(t_stack_node **stack_a, t_stack_node **stack_b);
+void			start_sorting(t_stack_node **stack_a, t_stack_node **stack_b);
 
-int	is_sorted(t_stack_node *stack);
+int				is_sorted(t_stack_node *stack);
 
 t_stack_node	*ps_lstnew(int value);
 t_stack_node	*ps_lstlast(t_stack_node *stack);
@@ -50,20 +45,16 @@ void			op_rrotate(t_stack_node **stack);
 char			*join_args(char **av);
 
 void			sa(t_stack_node **stack_a);
-void			sb(t_stack_node **stack_b);
-void			ss(t_stack_node **stack_a, t_stack_node **stack_b);
 void			pa(t_stack_node **stack_a, t_stack_node **stack_b);
 void			pb(t_stack_node **stack_a, t_stack_node **stack_b);
 void			ra(t_stack_node **stack_a);
-void			rb(t_stack_node **stack_b);
-void			rr(t_stack_node **stack_a, t_stack_node **stack_b);
 void			rra(t_stack_node **stack_a);
-void			rrb(t_stack_node **stack_b);
-void			rrr(t_stack_node **stack_a, t_stack_node **stack_b);
 
 void			sort_three(t_stack_node **stack_a);
 void			sort_five(t_stack_node **stack_a, t_stack_node **stack_b);
 
 void			radix_sort(t_stack_node **stack_a, t_stack_node **stack_b);
+
+int				write_and_error(void);
 
 #endif

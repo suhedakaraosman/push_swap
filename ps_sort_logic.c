@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft/libft.h"
+#include <unistd.h>
 #include "push_swap.h"
 
 static int	get_smallest_pos(t_stack_node *stack)

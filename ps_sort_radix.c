@@ -11,6 +11,7 @@
 /* ************************************************************************** */
 
 #include "push_swap.h"
+#include <unistd.h>
 
 static int	get_max_bits(t_stack_node *stack)
 {
@@ -64,4 +65,10 @@ void	radix_sort(t_stack_node **stack_a, t_stack_node **stack_b)
 			pa(stack_a, stack_b);
 		i++;
 	}
+}
+
+int	write_and_error(void)
+{
+	write(1, "Error\n", 6);
+	return (1);
 }

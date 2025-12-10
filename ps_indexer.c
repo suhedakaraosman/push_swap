@@ -11,6 +11,7 @@
 /* ************************************************************************** */
 
 #include "push_swap.h"
+#include <stdlib.h>
 
 static int	*copy_stack_to_array(t_stack_node *stack, int size)
 {
